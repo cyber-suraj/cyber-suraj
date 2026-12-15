@@ -1,0 +1,37 @@
+name: Profile cards
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'profile/config.json'
+      - 'profile/avatar.json'
+      - 'profile/*.mjs'
+      - '.github/workflows/profile-cards.yml'
+permissions:
+  contents: write
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node profile/fetch.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: node profile/render.mjs
+      - name: Publish updated cards
+        shell: bash
+        run: |
+          git add -- README.md profile/cards
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update profile cards'
+          git push origin HEAD:main

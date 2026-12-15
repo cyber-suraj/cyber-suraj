@@ -1,0 +1,86 @@
+{
+  "login": "cyber-suraj",
+  "name": "Suraj Khanase",
+  "role": "CS & Data Science Student  /  AI Developer",
+  "location": "PUNE, INDIA",
+  "log": [
+    [
+      "BUILD",
+      "Building AI tools with LLMs and file-level citations"
+    ],
+    [
+      "LEARN",
+      "B.Tech CSE (Data Science & AI/ML), NIAT × ADYPU · 2025–29"
+    ],
+    [
+      "LEAD",
+      "Google Student Ambassador · 2026 cohort"
+    ],
+    [
+      "MERGE",
+      "Contributed merged fixes upstream to Totum and GoVex"
+    ]
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "LangChain",
+    "Hugging Face",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "MongoDB",
+    "Git",
+    "Docker",
+    "n8n",
+    "Apps Script",
+    "Tailwind CSS",
+    "Make.com"
+  ],
+  "projects": [
+    [
+      "Codebase Buddy",
+      "https://github.com/cyber-suraj/codebase-buddy",
+      "Ask questions about unfamiliar codebases with file citations.",
+      "RAG / DEV TOOLS"
+    ],
+    [
+      "Adhikar AI",
+      "https://github.com/cyber-suraj/adhikar-ai",
+      "A hackathon prototype for understanding benefit rejection letters.",
+      "PYTHON / CIVIC TECH"
+    ],
+    [
+      "Sentinel AI",
+      "https://github.com/cyber-suraj/sentinel-ai",
+      "A team prototype that flags sensitive content before sharing.",
+      "JAVASCRIPT / PRIVACY"
+    ],
+    [
+      "BankConnect Pro",
+      "https://devpost.com/software/bankconnect-pro",
+      "A fintech project for tracking loan applications and document handoffs.",
+      "REACT / FINTECH"
+    ]
+  ],
+  "links": [
+    [
+      "Portfolio",
+      "https://surajkhanse.niat.tech/"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/suraj-khanase-25a429378/"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/soorajk06"
+    ],
+    [
+      "GitHub",
+      "https://github.com/cyber-suraj"
+    ]
+  ]
+}
