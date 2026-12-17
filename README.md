@@ -5,7 +5,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Stack: Python, PyTorch, LangChain, Hugging Face, React, Next.js, TypeScript, Node.js, PostgreSQL, MongoDB, Git, Docker, n8n, Apps Script, Tailwind CSS, Make.com" src="profile/cards/stack-light.svg" width="100%"></picture>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="Public GitHub stats: 29, 25, 0, 13, 9" src="profile/cards/stats-light.svg" width="48%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="Public GitHub stats: 32, 36, 0, 13, 9" src="profile/cards/stats-light.svg" width="48%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Public GitHub language mix" src="profile/cards/languages-light.svg" width="48%"></picture>
 </p>
 
