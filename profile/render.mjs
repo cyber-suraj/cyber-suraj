@@ -33,8 +33,11 @@ function generate(c,portrait,d){
     lab("OPEN SOURCE",28,30)+tx("32 merged upstream PRs",28,66,32,fg,750)+tx("Verified · 21 Dec 2026",28,94,19,mut)+proofDots);
   contributions.forEach(([title,change,check],i)=>{
     const dots=Array.from({length:6},(_,j)=>sq(558+(j%3)*14,27+Math.floor(j/3)*14,8,heat[(j+i)%5])).join("");
-    save("upstream-"+(i+1),640,107,title+": "+change+" "+check,
-      tx(title,28,33,30,accent,750)+tx(change,28,65,24,fg,600)+tx(check,28,91,21,mut)+dots);
+    const titles=wrap(title,27), changes=wrap(change,34), checks=wrap(check,40);
+    const firstBody=43+titles.length*32, firstCheck=firstBody+changes.length*29+4;
+    const lines=(list,y,step,size,color,weight)=>list.map((line,j)=>tx(line,28,y+j*step,size,color,weight)).join("");
+    save("upstream-"+(i+1),640,firstCheck+(checks.length-1)*26+19,title+": "+change+" "+check,
+      lines(titles,38,32,30,accent,750)+lines(changes,firstBody,29,26,fg,600)+lines(checks,firstCheck,26,22,mut,500)+dots);
   });
   save("footer",1280,117,"Git push complete",tx("$ git push origin main",40,55,25,fg,700)+lab("EVERYTHING UP TO DATE",40,92)+Array.from({length:29},(_,i)=>sq(530+i*24,40,18,heat[1+i%4],i)).join(""));
  }
