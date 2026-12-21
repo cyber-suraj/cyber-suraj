@@ -1,5 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 function generate(c,portrait,d){
+ const contributions=[["System Design Mastery #175","Kept the right leader after a network split.","200 seeded regression cases passed.","https://github.com/mannietech15/system-design-mastery/pull/175"],["Prefill #53","Kept finished tasks out of bulk rescheduling.","Checked in Chromium at two screen widths.","https://github.com/sahil0x01/prefill/pull/53"],["OpenBridge #41","Listed models only from the selected provider.","Regression tested with two local catalogs.","https://github.com/d-kavinraja/openbridge/pull/41"]];
+ const mergedSearch="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acyber-suraj+-user%3Acyber-suraj&type=pullrequests";
  const files={};const esc=x=>String(x).replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[a]));
  const fonts={S:"01110 10001 10000 01110 00001 10001 01110",U:"10001 10001 10001 10001 10001 10001 01110",R:"11110 10001 10001 11110 10100 10010 10001",A:"01110 10001 10001 11111 10001 10001 10001",J:"00111 00010 00010 00010 00010 10010 01100"};
  const styles='<style>text{font-family:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}.p{animation:pop 12s ease-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}@keyframes pop{0%,100%{opacity:.25;transform:scale(.7)}9%,93%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.p{animation:none}}</style>';
@@ -26,12 +28,20 @@ function generate(c,portrait,d){
   save("projects",1280,96,"Featured projects",lab("06 / SELECTED PROJECTS")+tx("Independent builds, team prototypes and upstream work.",455,53,20,mut));
   c.projects.forEach(([n,,desc,tag],i)=>save("project-"+(i+1),630,207,n+": "+desc,lab(tag,38,48)+tx(n,38,96,34,fg,750)+wrap(desc,47).map((l,j)=>tx(l,38,133+28*j,19,mut)).join("")+sq(580,36,17,heat[4],i*5)));
   c.links.forEach(([n],i)=>save("link-"+(i+1),304,78,n,sq(23,28,20,heat[4],i*4)+tx(n,61,50,25,fg,700)));
+  const proofDots=Array.from({length:24},(_,i)=>sq(506+(i%8)*12,31+Math.floor(i/8)*12,8,heat[(i*7+Math.floor(i/8))%5],i)).join("");
+  save("upstream",640,112,"Open source: 32 merged upstream pull requests, verified December 21, 2026",
+    lab("OPEN SOURCE",28,30)+tx("32 merged upstream PRs",28,66,32,fg,750)+tx("Verified · 21 Dec 2026",28,94,19,mut)+proofDots);
+  contributions.forEach(([title,change,check],i)=>{
+    const dots=Array.from({length:6},(_,j)=>sq(558+(j%3)*14,27+Math.floor(j/3)*14,8,heat[(j+i)%5])).join("");
+    save("upstream-"+(i+1),640,107,title+": "+change+" "+check,
+      tx(title,28,33,30,accent,750)+tx(change,28,65,24,fg,600)+tx(check,28,91,21,mut)+dots);
+  });
   save("footer",1280,117,"Git push complete",tx("$ git push origin main",40,55,25,fg,700)+lab("EVERYTHING UP TO DATE",40,92)+Array.from({length:29},(_,i)=>sq(530+i*24,40,18,heat[1+i%4],i)).join(""));
  }
  const show=(n,w="100%")=>`<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img alt="${esc(manifests[n])}" src="profile/cards/${n}-light.svg" width="${w}"></picture>`;
  const row=ls=>`<p align="center">\n${ls.join("\n")}\n</p>`;
  const a=(link,content)=>`<a href="${esc(link)}">${content}</a>`;
- files["README.md"]=[show("header"),show("about"),"## Open-source contributions\n\n**[32 merged upstream pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acyber-suraj+-user%3Acyber-suraj&type=pullrequests)** · Verified December 21, 2026\n\n- **[System Design Mastery #175](https://github.com/mannietech15/system-design-mastery/pull/175)** — Kept the correct leader in a distributed-systems simulator after a network partition healed. The fix passed all 200 seeded regression cases.\n- **[Prefill #53](https://github.com/sahil0x01/prefill/pull/53)** — Fixed bulk rescheduling so it leaves completed tasks untouched. Verified in Chromium at desktop and mobile widths.\n- **[OpenBridge #41](https://github.com/d-kavinraja/openbridge/pull/41)** — Fixed the CLI so filtering by provider lists only that provider’s models. Added a regression test with two local catalogs.",show("stack"),row([show("stats","48%"),show("languages","48%")]),show("streak"),show("projects"),...Array.from({length:2},(_,j)=>row(c.projects.slice(j*2,j*2+2).map((p,i)=>a(p[1],show("project-"+(j*2+i+1),"48%"))))),row(c.links.map((l,i)=>a(l[1],show("link-"+(i+1),"23%")))),show("footer"),"[Design inspiration](https://striped-carriage-b4a.notion.site/Github-Readme-437a8b9a2ac6804d831cdb22b9b22556)."].join("\n\n")+"\n";return files;
+ files["README.md"]=[show("header"),show("about"),a(mergedSearch,show("upstream")),...contributions.map((entry,i)=>a(entry[3],show("upstream-"+(i+1)))),show("stack"),row([show("stats","48%"),show("languages","48%")]),show("streak"),show("projects"),...Array.from({length:2},(_,j)=>row(c.projects.slice(j*2,j*2+2).map((p,i)=>a(p[1],show("project-"+(j*2+i+1),"48%"))))),row(c.links.map((l,i)=>a(l[1],show("link-"+(i+1),"23%")))),show("footer"),"[Design inspiration](https://striped-carriage-b4a.notion.site/Github-Readme-437a8b9a2ac6804d831cdb22b9b22556)."].join("\n\n")+"\n";return files;
 }
 const root=new URL('../',import.meta.url), json=async (p)=>JSON.parse(await readFile(new URL(p,root),'utf-8'));
 const cfg=await json('profile/config.json'), avatar=await json('profile/avatar.json');
