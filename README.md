@@ -2,6 +2,14 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About: Building AI tools with LLMs and file-level citations; B.Tech CSE (Data Science &amp; AI/ML), NIAT × ADYPU · 2025–29; Google Student Ambassador · 2026 cohort; Contributed merged fixes upstream to Totum and GoVex" src="profile/cards/about-light.svg" width="100%"></picture>
 
+## Open-source contributions
+
+**[32 merged upstream pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acyber-suraj+-user%3Acyber-suraj&type=pullrequests)** · Verified December 21, 2026
+
+- **[System Design Mastery #175](https://github.com/mannietech15/system-design-mastery/pull/175)** — Kept the correct leader in a distributed-systems simulator after a network partition healed. The fix passed all 200 seeded regression cases.
+- **[Prefill #53](https://github.com/sahil0x01/prefill/pull/53)** — Fixed bulk rescheduling so it leaves completed tasks untouched. Verified in Chromium at desktop and mobile widths.
+- **[OpenBridge #41](https://github.com/d-kavinraja/openbridge/pull/41)** — Fixed the CLI so filtering by provider lists only that provider’s models. Added a regression test with two local catalogs.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Stack: Python, PyTorch, LangChain, Hugging Face, React, Next.js, TypeScript, Node.js, PostgreSQL, MongoDB, Git, Docker, n8n, Apps Script, Tailwind CSS, Make.com" src="profile/cards/stack-light.svg" width="100%"></picture>
 
 <p align="center">
@@ -31,7 +39,5 @@
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img alt="Git push complete" src="profile/cards/footer-light.svg" width="100%"></picture>
-
-Selected upstream work: [Totum #117](https://github.com/tinyhumansai/totum/pull/117) and [GoVex #169](https://github.com/newoxanamerym/GoVex/pull/169).
 
 [Design inspiration](https://striped-carriage-b4a.notion.site/Github-Readme-437a8b9a2ac6804d831cdb22b9b22556).
