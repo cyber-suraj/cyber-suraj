@@ -36,7 +36,7 @@ function generate(c,portrait,d){
     const titles=wrap(title,27), changes=wrap(change,34), checks=wrap(check,40);
     const firstBody=43+titles.length*32, firstCheck=firstBody+changes.length*29+4;
     const lines=(list,y,step,size,color,weight)=>list.map((line,j)=>tx(line,28,y+j*step,size,color,weight)).join("");
-    save("upstream-"+(i+1),640,firstCheck+(checks.length-1)*26+19,title+": "+change+" "+check,
+    save("upstream-wrap-"+(i+1),640,firstCheck+(checks.length-1)*26+19,title+": "+change+" "+check,
       lines(titles,38,32,30,accent,750)+lines(changes,firstBody,29,26,fg,600)+lines(checks,firstCheck,26,22,mut,500)+dots);
   });
   save("footer",1280,117,"Git push complete",tx("$ git push origin main",40,55,25,fg,700)+lab("EVERYTHING UP TO DATE",40,92)+Array.from({length:29},(_,i)=>sq(530+i*24,40,18,heat[1+i%4],i)).join(""));
@@ -44,7 +44,7 @@ function generate(c,portrait,d){
  const show=(n,w="100%")=>`<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img alt="${esc(manifests[n])}" src="profile/cards/${n}-light.svg" width="${w}"></picture>`;
  const row=ls=>`<p align="center">\n${ls.join("\n")}\n</p>`;
  const a=(link,content)=>`<a href="${esc(link)}">${content}</a>`;
- files["README.md"]=[show("header"),show("about"),a(mergedSearch,show("upstream")),...contributions.map((entry,i)=>a(entry[3],show("upstream-"+(i+1)))),show("stack"),row([show("stats","48%"),show("languages","48%")]),show("streak"),show("projects"),...Array.from({length:2},(_,j)=>row(c.projects.slice(j*2,j*2+2).map((p,i)=>a(p[1],show("project-"+(j*2+i+1),"48%"))))),row(c.links.map((l,i)=>a(l[1],show("link-"+(i+1),"23%")))),show("footer"),"[Design inspiration](https://striped-carriage-b4a.notion.site/Github-Readme-437a8b9a2ac6804d831cdb22b9b22556)."].join("\n\n")+"\n";return files;
+ files["README.md"]=[show("header"),show("about"),a(mergedSearch,show("upstream")),...contributions.map((entry,i)=>a(entry[3],show("upstream-wrap-"+(i+1)))),show("stack"),row([show("stats","48%"),show("languages","48%")]),show("streak"),show("projects"),...Array.from({length:2},(_,j)=>row(c.projects.slice(j*2,j*2+2).map((p,i)=>a(p[1],show("project-"+(j*2+i+1),"48%"))))),row(c.links.map((l,i)=>a(l[1],show("link-"+(i+1),"23%")))),show("footer"),"[Design inspiration](https://striped-carriage-b4a.notion.site/Github-Readme-437a8b9a2ac6804d831cdb22b9b22556)."].join("\n\n")+"\n";return files;
 }
 const root=new URL('../',import.meta.url), json=async (p)=>JSON.parse(await readFile(new URL(p,root),'utf-8'));
 const cfg=await json('profile/config.json'), avatar=await json('profile/avatar.json');

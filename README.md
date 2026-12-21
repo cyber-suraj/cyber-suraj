@@ -4,11 +4,11 @@
 
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acyber-suraj+-user%3Acyber-suraj&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-dark.svg"><img alt="Open source: 32 merged upstream pull requests, verified December 21, 2026" src="profile/cards/upstream-light.svg" width="100%"></picture></a>
 
-<a href="https://github.com/mannietech15/system-design-mastery/pull/175"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-1-dark.svg"><img alt="System Design Mastery #175: Kept the right leader after a network split. 200 seeded regression cases passed." src="profile/cards/upstream-1-light.svg" width="100%"></picture></a>
+<a href="https://github.com/mannietech15/system-design-mastery/pull/175"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-wrap-1-dark.svg"><img alt="System Design Mastery #175: Kept the right leader after a network split. 200 seeded regression cases passed." src="profile/cards/upstream-wrap-1-light.svg" width="100%"></picture></a>
 
-<a href="https://github.com/sahil0x01/prefill/pull/53"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-2-dark.svg"><img alt="Prefill #53: Kept finished tasks out of bulk rescheduling. Checked in Chromium at two screen widths." src="profile/cards/upstream-2-light.svg" width="100%"></picture></a>
+<a href="https://github.com/sahil0x01/prefill/pull/53"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-wrap-2-dark.svg"><img alt="Prefill #53: Kept finished tasks out of bulk rescheduling. Checked in Chromium at two screen widths." src="profile/cards/upstream-wrap-2-light.svg" width="100%"></picture></a>
 
-<a href="https://github.com/d-kavinraja/openbridge/pull/41"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-3-dark.svg"><img alt="OpenBridge #41: Listed models only from the selected provider. Regression tested with two local catalogs." src="profile/cards/upstream-3-light.svg" width="100%"></picture></a>
+<a href="https://github.com/d-kavinraja/openbridge/pull/41"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-wrap-3-dark.svg"><img alt="OpenBridge #41: Listed models only from the selected provider. Regression tested with two local catalogs." src="profile/cards/upstream-wrap-3-light.svg" width="100%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Stack: Python, PyTorch, LangChain, Hugging Face, React, Next.js, TypeScript, Node.js, PostgreSQL, MongoDB, Git, Docker, n8n, Apps Script, Tailwind CSS, Make.com" src="profile/cards/stack-light.svg" width="100%"></picture>
 
