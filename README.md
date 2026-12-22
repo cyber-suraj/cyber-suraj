@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About: Building AI tools with LLMs and file-level citations; B.Tech CSE (Data Science &amp; AI/ML), NIAT × ADYPU · 2025–29; Google Student Ambassador · 2026 cohort; Contributed merged fixes upstream to Totum and GoVex" src="profile/cards/about-light.svg" width="100%"></picture>
 
-<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acyber-suraj+-user%3Acyber-suraj&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-dark.svg"><img alt="Open source: 32 merged upstream pull requests, verified December 21, 2026" src="profile/cards/upstream-light.svg" width="100%"></picture></a>
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Acyber-suraj+-user%3Acyber-suraj&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-verified-dark.svg"><img alt="Open source: 40 merged upstream pull requests, verified 22 Dec 2026" src="profile/cards/upstream-verified-light.svg" width="100%"></picture></a>
 
 <a href="https://github.com/mannietech15/system-design-mastery/pull/175"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/upstream-wrap-1-dark.svg"><img alt="System Design Mastery #175: Kept the right leader after a network split. 200 seeded regression cases passed." src="profile/cards/upstream-wrap-1-light.svg" width="100%"></picture></a>
 

@@ -1,7 +1,11 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 function generate(c,portrait,d){
  const contributions=[["System Design Mastery #175","Kept the right leader after a network split.","200 seeded regression cases passed.","https://github.com/mannietech15/system-design-mastery/pull/175"],["Prefill #53","Kept finished tasks out of bulk rescheduling.","Checked in Chromium at two screen widths.","https://github.com/sahil0x01/prefill/pull/53"],["OpenBridge #41","Listed models only from the selected provider.","Regression tested with two local catalogs.","https://github.com/d-kavinraja/openbridge/pull/41"]];
- const mergedSearch="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acyber-suraj+-user%3Acyber-suraj&type=pullrequests";
+ const mergedSearch="https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Acyber-suraj+-user%3Acyber-suraj&type=pullrequests";
+ const proof=d?.upstream??c.upstream;
+ if(!Number.isSafeInteger(proof?.merged)||proof.merged<0||!/^\d{4}-\d{2}-\d{2}$/.test(proof.checked))throw Error("Invalid upstream proof snapshot");
+ const verifiedDate=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(proof.checked+"T00:00:00Z"));
+ const proofLabel=proof.merged+" merged upstream PRs";
  const files={};const esc=x=>String(x).replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[a]));
  const fonts={S:"01110 10001 10000 01110 00001 10001 01110",U:"10001 10001 10001 10001 10001 10001 01110",R:"11110 10001 10001 11110 10100 10010 10001",A:"01110 10001 10001 11111 10001 10001 10001",J:"00111 00010 00010 00010 00010 10010 01100"};
  const styles='<style>text{font-family:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}.p{animation:pop 12s ease-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}@keyframes pop{0%,100%{opacity:.25;transform:scale(.7)}9%,93%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.p{animation:none}}</style>';
@@ -29,8 +33,8 @@ function generate(c,portrait,d){
   c.projects.forEach(([n,,desc,tag],i)=>save("project-"+(i+1),630,207,n+": "+desc,lab(tag,38,48)+tx(n,38,96,34,fg,750)+wrap(desc,47).map((l,j)=>tx(l,38,133+28*j,19,mut)).join("")+sq(580,36,17,heat[4],i*5)));
   c.links.forEach(([n],i)=>save("link-"+(i+1),304,78,n,sq(23,28,20,heat[4],i*4)+tx(n,61,50,25,fg,700)));
   const proofDots=Array.from({length:24},(_,i)=>sq(506+(i%8)*12,31+Math.floor(i/8)*12,8,heat[(i*7+Math.floor(i/8))%5],i)).join("");
-  save("upstream",640,112,"Open source: 32 merged upstream pull requests, verified December 21, 2026",
-    lab("OPEN SOURCE",28,30)+tx("32 merged upstream PRs",28,66,32,fg,750)+tx("Verified · 21 Dec 2026",28,94,19,mut)+proofDots);
+  save("upstream-verified",640,112,"Open source: "+proof.merged+" merged upstream pull requests, verified "+verifiedDate,
+    lab("OPEN SOURCE",28,30)+tx(proofLabel,28,66,Math.min(32,Math.floor(455/(proofLabel.length*.64))),fg,750)+tx("Verified · "+verifiedDate,28,94,19,mut)+proofDots);
   contributions.forEach(([title,change,check],i)=>{
     const dots=Array.from({length:6},(_,j)=>sq(558+(j%3)*14,27+Math.floor(j/3)*14,8,heat[(j+i)%5])).join("");
     const titles=wrap(title,27), changes=wrap(change,34), checks=wrap(check,40);
@@ -44,7 +48,7 @@ function generate(c,portrait,d){
  const show=(n,w="100%")=>`<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img alt="${esc(manifests[n])}" src="profile/cards/${n}-light.svg" width="${w}"></picture>`;
  const row=ls=>`<p align="center">\n${ls.join("\n")}\n</p>`;
  const a=(link,content)=>`<a href="${esc(link)}">${content}</a>`;
- files["README.md"]=[show("header"),show("about"),a(mergedSearch,show("upstream")),...contributions.map((entry,i)=>a(entry[3],show("upstream-wrap-"+(i+1)))),show("stack"),row([show("stats","48%"),show("languages","48%")]),show("streak"),show("projects"),...Array.from({length:2},(_,j)=>row(c.projects.slice(j*2,j*2+2).map((p,i)=>a(p[1],show("project-"+(j*2+i+1),"48%"))))),row(c.links.map((l,i)=>a(l[1],show("link-"+(i+1),"23%")))),show("footer"),"[Design inspiration](https://striped-carriage-b4a.notion.site/Github-Readme-437a8b9a2ac6804d831cdb22b9b22556)."].join("\n\n")+"\n";return files;
+ files["README.md"]=[show("header"),show("about"),a(mergedSearch,show("upstream-verified")),...contributions.map((entry,i)=>a(entry[3],show("upstream-wrap-"+(i+1)))),show("stack"),row([show("stats","48%"),show("languages","48%")]),show("streak"),show("projects"),...Array.from({length:2},(_,j)=>row(c.projects.slice(j*2,j*2+2).map((p,i)=>a(p[1],show("project-"+(j*2+i+1),"48%"))))),row(c.links.map((l,i)=>a(l[1],show("link-"+(i+1),"23%")))),show("footer"),"[Design inspiration](https://striped-carriage-b4a.notion.site/Github-Readme-437a8b9a2ac6804d831cdb22b9b22556)."].join("\n\n")+"\n";return files;
 }
 const root=new URL('../',import.meta.url), json=async (p)=>JSON.parse(await readFile(new URL(p,root),'utf-8'));
 const cfg=await json('profile/config.json'), avatar=await json('profile/avatar.json');
